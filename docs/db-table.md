@@ -85,6 +85,47 @@ AE Check에서 사용하는 데이터베이스 (이하 DB) 명세입니다.
 
 - PRIMARY KEY (dungeon_id)
 
+### bosses
+
+Stores the bosses the video hall collects clear videos for. Their names are translations keyed by `boss_id`.
+
+| Column     | Type        | NULL     | Default           | Description |
+| ---------- | ----------- | -------- | ----------------- | ----------- |
+| boss_id    | varchar(20) | NOT NULL | -                 | Boss ID     |
+| created_at | timestamp   | NOT NULL | CURRENT_TIMESTAMP | Created     |
+| updated_at | timestamp   | NULL     | -                 | Updated     |
+| deleted_at | timestamp   | NULL     | -                 | Deleted     |
+
+**제약조건**
+
+- PRIMARY KEY (boss_id)
+
+### videos
+
+Stores the YouTube videos found by boss name and the party read from each.
+
+| Column        | Type          | NULL     | Default           | Description                                     |
+| ------------- | ------------- | -------- | ----------------- | ----------------------------------------------- |
+| video_id      | varchar(20)   | NOT NULL | -                 | YouTube video ID                                |
+| boss_id       | varchar(20)   | NOT NULL | -                 | Boss ID                                         |
+| title         | varchar(500)  | NOT NULL | -                 | Video title                                     |
+| channel_title | varchar(200)  | NOT NULL | -                 | Channel name                                    |
+| description   | text          | NOT NULL | -                 | Video description                               |
+| published_at  | timestamp     | NOT NULL | -                 | Upload time                                     |
+| status        | varchar(20)   | NOT NULL | 'queued'          | queued, analyzed (party read), discarded, failed |
+| party         | varchar(20)[] | NULL     | -                 | character_id of each member in slot order       |
+| created_at    | timestamp     | NOT NULL | CURRENT_TIMESTAMP | Created                                         |
+| updated_at    | timestamp     | NULL     | -                 | Updated                                         |
+
+**제약조건**
+
+- PRIMARY KEY (video_id)
+- FOREIGN KEY (boss_id) REFERENCES bosses (boss_id)
+
+**인덱스**
+
+- idx_videos_boss_status ON (boss_id, status, published_at DESC)
+
 ### translations
 
 다국어 지원을 위한 번역 정보를 저장합니다.

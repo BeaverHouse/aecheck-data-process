@@ -23,7 +23,7 @@ func (q *Queries) RegisterServiceToken(ctx context.Context, token string) error 
 }
 
 const truncateSeedTables = `-- name: TruncateSeedTables :exec
-TRUNCATE aecheck.characters, aecheck.buddies, aecheck.dungeons, aecheck.translations
+TRUNCATE aecheck.characters, aecheck.buddies, aecheck.dungeons, aecheck.translations, aecheck.bosses, aecheck.videos
 `
 
 func (q *Queries) TruncateSeedTables(ctx context.Context) error {

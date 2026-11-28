@@ -8,6 +8,13 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AecheckBoss struct {
+	BossID    string             `json:"boss_id"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+	DeletedAt pgtype.Timestamptz `json:"deleted_at"`
+}
+
 type AecheckBuddy struct {
 	BuddyID     string             `json:"buddy_id"`
 	CharacterID pgtype.Text        `json:"character_id"`
@@ -62,6 +69,20 @@ type AecheckTranslation struct {
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
 	DeletedAt pgtype.Timestamptz `json:"deleted_at"`
+}
+
+type AecheckVideo struct {
+	VideoID      string             `json:"video_id"`
+	BossID       string             `json:"boss_id"`
+	Title        string             `json:"title"`
+	ChannelTitle string             `json:"channel_title"`
+	Description  string             `json:"description"`
+	PublishedAt  pgtype.Timestamptz `json:"published_at"`
+	Status       string             `json:"status"`
+	// character_id of each party member in slot order, set when status is analyzed
+	Party     []string           `json:"party"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
 }
 
 type TinycloverServiceToken struct {

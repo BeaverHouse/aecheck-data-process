@@ -1,5 +1,5 @@
 -- name: TruncateSeedTables :exec
-TRUNCATE aecheck.characters, aecheck.buddies, aecheck.dungeons, aecheck.translations;
+TRUNCATE aecheck.characters, aecheck.buddies, aecheck.dungeons, aecheck.translations, aecheck.bosses, aecheck.videos;
 
 -- name: RegisterServiceToken :exec
 -- A fresh test database has no token for the AE Check web app, and the
