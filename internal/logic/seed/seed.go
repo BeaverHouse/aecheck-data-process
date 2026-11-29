@@ -19,9 +19,9 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// The tables that hold data scraped by hand over time, which a fresh schema
-// cannot rebuild.
-var tables = []string{"aecheck.characters", "aecheck.buddies", "aecheck.dungeons", "aecheck.translations"}
+// The tables that hold data scraped by hand or read from videos over time,
+// which a fresh schema cannot rebuild. A boss is loaded before its videos.
+var tables = []string{"aecheck.characters", "aecheck.buddies", "aecheck.dungeons", "aecheck.translations", "aecheck.bosses", "aecheck.videos"}
 
 // Export writes each table to dir as CSV with a header row inside a read-only
 // transaction, so it is the step that runs against production.

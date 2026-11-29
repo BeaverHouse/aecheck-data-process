@@ -77,7 +77,7 @@ file that defines it, and a repository that reads the tables keeps a copy of the
 its `schema_external_stubs.sql`.
 
 `seed-test reset` drops the local `aecheck` schema and rebuilds it empty from that file.
-`seed-test export <dir>` dumps its four tables from production to CSV files in `<dir>`,
+`seed-test export <dir>` dumps its tables from production to CSV files in `<dir>`,
 and `seed-test import <dir>` loads them into the local test database.
 All three accept `--dry-run` to print the plan without writing anything.
 
