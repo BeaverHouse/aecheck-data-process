@@ -109,7 +109,6 @@ Stores the YouTube videos found by boss name and the party read from each.
 | video_id      | varchar(20)   | NOT NULL | -                 | YouTube video ID                                |
 | boss_id       | varchar(20)   | NOT NULL | -                 | Boss ID                                         |
 | title         | varchar(500)  | NOT NULL | -                 | Video title                                     |
-| channel_title | varchar(200)  | NOT NULL | -                 | Channel name                                    |
 | description   | text          | NOT NULL | -                 | Video description                               |
 | published_at  | timestamp     | NOT NULL | -                 | Upload time                                     |
 | status        | varchar(20)   | NOT NULL | 'queued'          | queued, analyzed (party read), discarded, failed |

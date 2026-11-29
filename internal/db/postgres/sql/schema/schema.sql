@@ -81,7 +81,6 @@ CREATE TABLE IF NOT EXISTS aecheck.videos (
     video_id VARCHAR(20) NOT NULL,
     boss_id VARCHAR(20) NOT NULL REFERENCES aecheck.bosses (boss_id),
     title VARCHAR(500) NOT NULL,
-    channel_title VARCHAR(200) NOT NULL,
     description TEXT NOT NULL,
     published_at TIMESTAMPTZ NOT NULL,
     status VARCHAR(20) DEFAULT 'queued' NOT NULL CHECK (status IN ('queued', 'analyzed', 'discarded', 'failed')),

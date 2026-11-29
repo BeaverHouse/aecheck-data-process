@@ -72,13 +72,12 @@ type AecheckTranslation struct {
 }
 
 type AecheckVideo struct {
-	VideoID      string             `json:"video_id"`
-	BossID       string             `json:"boss_id"`
-	Title        string             `json:"title"`
-	ChannelTitle string             `json:"channel_title"`
-	Description  string             `json:"description"`
-	PublishedAt  pgtype.Timestamptz `json:"published_at"`
-	Status       string             `json:"status"`
+	VideoID     string             `json:"video_id"`
+	BossID      string             `json:"boss_id"`
+	Title       string             `json:"title"`
+	Description string             `json:"description"`
+	PublishedAt pgtype.Timestamptz `json:"published_at"`
+	Status      string             `json:"status"`
 	// character_id of each party member in slot order, set when status is analyzed
 	Party     []string           `json:"party"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
