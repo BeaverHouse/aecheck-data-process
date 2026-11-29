@@ -113,6 +113,7 @@ Stores the YouTube videos found by boss name and the party read from each.
 | published_at  | timestamp     | NOT NULL | -                 | Upload time                                     |
 | status        | varchar(20)   | NOT NULL | 'queued'          | queued, analyzed (party read), discarded, failed |
 | party         | varchar(20)[] | NULL     | -                 | character_id of each member in slot order       |
+| note          | text          | NULL     | -                 | Editor's note shown with the party              |
 | created_at    | timestamp     | NOT NULL | CURRENT_TIMESTAMP | Created                                         |
 | updated_at    | timestamp     | NULL     | -                 | Updated                                         |
 

@@ -80,6 +80,7 @@ type AecheckVideo struct {
 	Status      string             `json:"status"`
 	// character_id of each party member in slot order, set when status is analyzed
 	Party     []string           `json:"party"`
+	Note      pgtype.Text        `json:"note"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
 }

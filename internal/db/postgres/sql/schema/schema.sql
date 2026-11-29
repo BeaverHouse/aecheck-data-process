@@ -85,6 +85,7 @@ CREATE TABLE IF NOT EXISTS aecheck.videos (
     published_at TIMESTAMPTZ NOT NULL,
     status VARCHAR(20) DEFAULT 'queued' NOT NULL CHECK (status IN ('queued', 'analyzed', 'discarded', 'failed')),
     party VARCHAR(20)[] NULL,
+    note TEXT NULL,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMPTZ NULL,
     CONSTRAINT ae_video_pk PRIMARY KEY (video_id)
