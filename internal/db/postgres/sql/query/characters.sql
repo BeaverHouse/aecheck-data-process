@@ -52,7 +52,6 @@ SET
     custom_manifest = $13,
     personalities_data = $14,
     dungeons_data = $15,
-    buddy_data = $16,
     updated_at = CURRENT_TIMESTAMP
 WHERE character_id = $1;
 
@@ -73,11 +72,10 @@ INSERT INTO aecheck.characters (
     custom_manifest,
     personalities_data,
     dungeons_data,
-    buddy_data,
     created_at,
     updated_at
 ) VALUES (
-    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
+    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15,
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
 );

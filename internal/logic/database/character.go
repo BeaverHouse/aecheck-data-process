@@ -151,8 +151,6 @@ func (s *Service) UpsertCharacter(info types.CharacterInfoFromAEWiki, seesaaURL 
 		panic(err)
 	}
 
-	var buddyData []byte = nil
-
 	exists, err := s.queries.CheckCharacterExists(ctx, characterID)
 	if err != nil {
 		panic(err)
@@ -175,7 +173,6 @@ func (s *Service) UpsertCharacter(info types.CharacterInfoFromAEWiki, seesaaURL 
 			CustomManifest:    conv.ToPgBool(&info.IsManifestCustom),
 			PersonalitiesData: personalitiesData,
 			DungeonsData:      dungeonsData,
-			BuddyData:         buddyData,
 			CharacterID:       characterID,
 		})
 		if err != nil {
@@ -198,7 +195,6 @@ func (s *Service) UpsertCharacter(info types.CharacterInfoFromAEWiki, seesaaURL 
 			CustomManifest:    conv.ToPgBool(&info.IsManifestCustom),
 			PersonalitiesData: personalitiesData,
 			DungeonsData:      dungeonsData,
-			BuddyData:         buddyData,
 		})
 		if err != nil {
 			panic(err)
