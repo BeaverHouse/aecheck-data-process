@@ -333,11 +333,10 @@ INSERT INTO aecheck.characters (
     custom_manifest,
     personalities_data,
     dungeons_data,
-    buddy_data,
     created_at,
     updated_at
 ) VALUES (
-    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
+    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15,
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
 )
@@ -359,7 +358,6 @@ type InsertCharacterParams struct {
 	CustomManifest    pgtype.Bool `json:"custom_manifest"`
 	PersonalitiesData []byte      `json:"personalities_data"`
 	DungeonsData      []byte      `json:"dungeons_data"`
-	BuddyData         []byte      `json:"buddy_data"`
 }
 
 func (q *Queries) InsertCharacter(ctx context.Context, arg InsertCharacterParams) error {
@@ -379,7 +377,6 @@ func (q *Queries) InsertCharacter(ctx context.Context, arg InsertCharacterParams
 		arg.CustomManifest,
 		arg.PersonalitiesData,
 		arg.DungeonsData,
-		arg.BuddyData,
 	)
 	return err
 }
@@ -401,7 +398,6 @@ SET
     custom_manifest = $13,
     personalities_data = $14,
     dungeons_data = $15,
-    buddy_data = $16,
     updated_at = CURRENT_TIMESTAMP
 WHERE character_id = $1
 `
@@ -422,7 +418,6 @@ type UpdateCharacterParams struct {
 	CustomManifest    pgtype.Bool `json:"custom_manifest"`
 	PersonalitiesData []byte      `json:"personalities_data"`
 	DungeonsData      []byte      `json:"dungeons_data"`
-	BuddyData         []byte      `json:"buddy_data"`
 }
 
 func (q *Queries) UpdateCharacter(ctx context.Context, arg UpdateCharacterParams) error {
@@ -442,7 +437,6 @@ func (q *Queries) UpdateCharacter(ctx context.Context, arg UpdateCharacterParams
 		arg.CustomManifest,
 		arg.PersonalitiesData,
 		arg.DungeonsData,
-		arg.BuddyData,
 	)
 	return err
 }
