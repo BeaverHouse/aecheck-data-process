@@ -24,7 +24,7 @@ func ClassifyLightShadow(rawString string) types.AELightShadow {
 func ClassifyCategory(rawString string) types.AECategory {
 	if strings.Contains(rawString, "Dreams") {
 		return types.AECategoryEncounter
-	} else if strings.Contains(rawString, "Symphony") {
+	} else if strings.Contains(rawString, "Free: Side Story") || strings.Contains(rawString, "Side Story Symphony:") {
 		return types.AECategoryColab
 	}
 	return types.AECategoryFree
